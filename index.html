@@ -105,6 +105,87 @@ html.zahora-lite .portal-buttons-stack{justify-content:center;}
   .standby-subtitle{padding:13px 14px;font-size:0.95rem;}
 }
 
+
+/* V2.2.3 - viewport-safe scroll layout; one vertical scroller per modal */
+.modal {
+  top:0; left:0; right:0; bottom:auto; width:100%; height:100%; height:100dvh;
+  height:var(--zm-visible-height,100vh); top:var(--zm-visible-top,0px);
+  box-sizing:border-box; align-items:flex-start; justify-content:center;
+  padding:12px; padding-top:calc(12px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  padding-left:calc(12px + env(safe-area-inset-left,0px));
+  padding-right:calc(12px + env(safe-area-inset-right,0px));
+  overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain; touch-action:manipulation;
+}
+.modal > .modal-content, .modal > .history-modal-content,
+.modal > .results-modal-content, .modal > .poll-modal-box,
+html.zahora-lite .modal > .modal-content {
+  box-sizing:border-box; flex:0 0 auto; min-width:0; min-height:0;
+  height:auto !important; max-height:none !important; overflow:visible !important;
+  margin:auto; position:relative;
+}
+.modal .saved-lists-scroll, .modal .results {
+  flex:0 0 auto; min-height:0; height:auto; max-height:none;
+  overflow:visible; padding-bottom:12px; min-width:0;
+}
+.modal .saved-lists-scroll > *, .modal .results > *,
+.modal > .history-modal-content > *, .modal > .results-modal-content > * {
+  flex-shrink:0;
+}
+.modal .history-back-action-btn, .modal .back-btn, .modal .back-btn-top,
+.modal .btn-reset-light { min-height:44px; flex-shrink:0; white-space:normal; }
+.modal .history-modal-title, .modal .results-modal-title, .modal .modal-title,
+.modal .admin-action-btn, .modal .dmx-btn {
+  min-width:0; white-space:normal; overflow-wrap:break-word;
+}
+.modal .admin-panel-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;}
+.modal .admin-panel-grid > *, .modal .admin-action-row > * {min-width:0;}
+.modal .admin-action-row {flex-wrap:wrap;}
+.modal .admin-action-row[style*="column"] > * {flex:0 0 auto;}
+.modal button, .modal a {touch-action:manipulation;}
+.modal .decade-filters {touch-action:pan-x pan-y;}
+/* Informational full-screen cards: allow overflow rather than centering off-screen. */
+#rouletteOverlay, #upNextOverlay {
+  align-items:flex-start; overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+  height:100%; height:100dvh; height:var(--zm-visible-height,100vh);
+  top:var(--zm-visible-top,0px); padding:16px;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+}
+#rouletteOverlay > .roulette-box, #upNextOverlay > .upnext-card {margin:auto;flex:0 0 auto;max-height:none;}
+/* The main card scrolls as a whole on small or short viewports. */
+@media screen and (max-width:600px), screen and (max-height:620px) {
+  body {height:100vh;height:100dvh;height:var(--zm-visible-height,100vh);padding:8px;}
+  body {padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));}
+  body > .card {overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:manipulation;}
+  body > .card > .tab-content.active,
+  body > .card > #tabHome.tab-content.active,
+  body > .card > #tabAdmin.tab-content.active {flex:1 0 auto;min-height:0;height:auto;max-height:none;overflow:visible;}
+  body > .card > .tab-content.active > .results {flex:1 0 auto;height:auto;min-height:0;max-height:none;overflow:visible;padding-bottom:12px;}
+  #tabPortal .portal-container {flex:1 0 auto;overflow:visible;min-height:0;justify-content:space-between;}
+  #tabPortal .portal-container > * {flex-shrink:0;}
+  #tabHome .dashboard-container, #tabAdmin .admin-menu-container {flex:0 0 auto;overflow:visible;align-content:start;}
+  .card > .footer {flex-shrink:0;padding-bottom:8px;}
+  .queue-header-top {flex-wrap:wrap;gap:6px;}
+  .queue-header button {white-space:normal;}
+  .brand-header .header-row {min-width:0;align-items:center;}
+  .brand-header .title-stack {min-width:0;flex:1 1 0%;}
+  .brand-header .title-stack h1 {display:block;white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;font-size:.78rem;line-height:1.13;overflow-wrap:normal;word-break:normal;font-family:'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:0;}
+  .brand-header #backToPortalBtn {flex-shrink:0;min-height:36px;}
+  .brand-header .live-sub-badge {white-space:normal;}
+  .modal > .history-modal-content,.modal > .results-modal-content,.modal > .modal-content,.modal > .poll-modal-box {padding:14px;}
+  .modal input:not([type=checkbox]):not([type=radio]),.modal textarea,.modal select {font-size:16px;max-width:100%;min-width:0;}
+  #standby-screen .standby-subtitle {color:#3d2a0a !important;-webkit-text-fill-color:#3d2a0a;}
+}
+@media screen and (max-width:350px) {
+ .modal {padding-left:8px;padding-right:8px;}
+ .modal > .history-modal-content,.modal > .results-modal-content,.modal > .modal-content,.modal > .poll-modal-box {padding:10px;}
+ .brand-header .title-stack h1 {font-size:.72rem;}
+ .modal .admin-panel-grid {gap:6px;}
+ .modal .admin-panel-grid > button {padding:8px 6px;overflow-wrap:break-word;}
+}
+
 </style>  
 <script>
 (function(){
@@ -452,7 +533,7 @@ html.zahora-lite .portal-buttons-stack{justify-content:center;}
  </div>  
   
    
- <footer class="footer"><span id="luxConnection" class="lux-connection" data-connected="false" role="status">Conectando…</span><span class="lux-version">V2.2.2 · Luxury Universal</span>  
+ <footer class="footer"><span id="luxConnection" class="lux-connection" data-connected="false" role="status">Conectando…</span><span class="lux-version">V2.2.3 · Luxury Universal</span>  
  <div>App creada por <strong>Cristian Bernal para Zahora Magestic</strong>. Todos los Derechos reservados.</div>
  <div class="footer-stats-group">
  <div class="online-counter" title="Usuarios conectados ahora en la app">  
@@ -1010,5 +1091,52 @@ html.zahora-lite .portal-buttons-stack{justify-content:center;}
  setTimeout(warn,15000);
 })();
 </script>
+
+<script>
+/* V2.2.3: account for the actual visible viewport (mobile browser bars/keyboard). */
+(function(){
+ var root=document.documentElement, vv=window.visualViewport;
+ function viewport(){
+  if(!vv || !root.style.setProperty) return;
+  root.style.setProperty('--zm-visible-height',Math.max(1,Math.floor(vv.height))+'px');
+  root.style.setProperty('--zm-visible-top',Math.max(0,Math.floor(vv.offsetTop))+'px');
+ }
+ if(vv && vv.addEventListener){vv.addEventListener('resize',viewport,false);vv.addEventListener('scroll',viewport,false);}
+ window.addEventListener('resize',viewport,false);viewport();
+ function setup(){
+  var card=document.querySelector('body > .card'), current=null;
+  var tabs=document.querySelectorAll('.tab-content'), modals=document.querySelectorAll('.modal');
+  if(window.MutationObserver){
+   var tabObserver=new MutationObserver(function(){
+    var next=document.querySelector('.tab-content.active');
+    if(next!==current){current=next;if(card)card.scrollTop=0;}
+   });
+   current=document.querySelector('.tab-content.active');
+   for(var i=0;i<tabs.length;i++)tabObserver.observe(tabs[i],{attributes:true,attributeFilter:['class']});
+   for(var j=0;j<modals.length;j++)(function(modal){
+    var visible=modal.style.display!=='none' && window.getComputedStyle(modal).display!=='none';
+    new MutationObserver(function(){
+     var now=window.getComputedStyle(modal).display!=='none';
+     if(now&&!visible)modal.scrollTop=0;
+     visible=now;
+    }).observe(modal,{attributes:true,attributeFilter:['style','class']});
+   })(modals[j]);
+  }
+  /* Keep the queue page-change behavior when the card itself is the scroll container. */
+  if(card)card.addEventListener('click',function(e){
+   var t=e.target, id=t&&t.id||'';
+   if(!/^(prev|next)PageBtn(Bottom|Top)?$/.test(id))return;
+   var q=document.getElementById('queueResults');
+   if(!q||window.getComputedStyle(q).overflowY!=='visible')return;
+   window.setTimeout(function(){
+    var qr=q.getBoundingClientRect(), cr=card.getBoundingClientRect();
+    card.scrollTop+= (id.indexOf('prev')===0?qr.bottom-cr.bottom+16:qr.top-cr.top-8);
+   },0);
+  },false);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,false);else setup();
+})();
+</script>
+
 </body>
 </html>
